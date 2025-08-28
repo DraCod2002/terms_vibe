@@ -1,0 +1,183 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0C091C;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #0C091C;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    width: 220px;
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: #0C091C;
+    padding: 20px;
+    height: 100vh;
+    position: fixed;
+    overflow-y: auto;
+    border-right: 1px solid #222;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+    top: 0; /* Asegura que esté en la parte superior */
+    left: 0; /* Asegura que esté en la izquierda */
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 12px 0;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.sidebar ul li.active, 
+.sidebar ul li:hover {
+    border-left: 3px solid red;
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+/* Efecto al enfocar con el teclado */
+.sidebar ul li a:focus {
+    outline: none;
+    color: red;
+}
+
+/* Contenido principal - AQUÍ ESTÁN LOS CAMBIOS PRINCIPALES */
+.content {
+    margin-left: 270px; /* Aumenté de 250px a 270px para dar más espacio */
+    padding: 40px 30px 20px 30px; /* Aumenté el padding izquierdo y superior */
+    max-width: 800px;
+    box-sizing: border-box;
+    line-height: 1.6;
+    min-height: 100vh; /* Asegura que ocupe toda la altura */
+}
+
+/* Títulos */
+h1, h2 {
+    color: #fff;
+    margin-bottom: 15px; /* Aumenté el margen inferior */
+    margin-top: 20px; /* Añadí margen superior */
+}
+
+h1 {
+    margin-top: 0; /* El primer título no necesita margen superior */
+    padding-top: 10px;
+}
+
+/* Párrafos */
+p {
+    color: #ccc;
+    font-size: 16px;
+    margin-bottom: 15px; /* Mejor espaciado entre párrafos */
+}
+
+/* Secciones */
+section {
+    margin-bottom: 30px; /* Más espacio entre secciones */
+    padding-right: 20px; /* Evita que el texto se pegue al borde */
+}
+
+/* Enlaces en el contenido */
+.content a {
+    color: red;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.content a:hover {
+    color: #ff4d4d;
+}
+
+/* Listas */
+ul {
+    padding-left: 20px;
+    margin-bottom: 20px; /* Más espacio después de las listas */
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #222;
+        box-shadow: none;
+        top: auto;
+        left: auto;
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 20px 15px; /* Reducí el padding en móviles */
+        margin-top: 0;
+    }
+}
+
+/* Responsive para tablets */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .content {
+        margin-left: 260px; /* Ligeramente menos margen en tablets */
+        padding: 30px 20px;
+    }
+}
+
+/* Animaciones */
+a, li {
+    transition: all 0.3s ease;
+}
+
+/* Scroll personalizado */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: red;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background-color: #111;
+}
